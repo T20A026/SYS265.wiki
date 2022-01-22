@@ -2,5 +2,6 @@ This week we rebuild a modified version of the environment we worked with is sys
 
 ***
 
-For Future Me this is the command for finding PTR's remotely: GetDnsServerResourceRecord -ComputerName _InsertDNSServer_
+Command for finding PTR's remotely: GetDnsServerResourceRecord -ComputerName _InsertDNSServer_
  -ZoneName _networkaddress_.inaddr.arpa -RRType _recordtype_
+
