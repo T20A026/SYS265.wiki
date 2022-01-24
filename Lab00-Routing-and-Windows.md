@@ -5,3 +5,9 @@ This week we rebuild a modified version of the environment we worked with is sys
 Command for finding PTR's remotely: GetDnsServerResourceRecord -ComputerName _InsertDNSServer_
  -ZoneName _networkaddress_.inaddr.arpa -RRType _recordtype_
 
+
+***
+
+I Would like to learn more about Powershell command structuring
+I would like to learn more about legacy/differences in older windows server editions that we will run into in the workplace
+I would like to learn more about managing windows servers remotely from Linux if possible?
