@@ -28,4 +28,8 @@ services:
       ME_CONFIG_MONGODB_ADMINPASSWORD: trustu12
       ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/
 
+Finally I saved the compose, and ran it using docker-compose up -d.
+
+After this I installed mongo client on the same device for the demo, from package "mongodb-org" and used commands found in the compose guide to test functionality and navigate the database.
+
 
