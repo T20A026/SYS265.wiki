@@ -1,15 +1,31 @@
-I started by installing docker by following the instructions for installation (step 1)at: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04 
+I started by choosing what docker service i was going to run, in this case i have set up Mongo, a powerful open source based document managing system for use in enterprise and consumer solutions. This program is designed to store large amounts of documents such as patient records and other personal information.
 
-***
+1. First I updated the docker system and followed the first step of the guide I linked below to install docker and its dependencies to the VM. 
+https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04 
 
-Next I decided on Vault as a docker project, which is a secure "secret" storage docker. 
-I then ran the following:
-sudo git clone https://gitlab.com/kawsark/vault-agent-docker
-cd vault-agent-docker
-sudo vi vault-agent-docker.yml
+2. I installed docker-compose as that is not in the original guide but is a dependency of this project.
 
-***
+3. From here i created a new directory in the home folder of root called "docker-mongo" and placed a new file called docker-compose.yml.
+The following is the updated contents of the compose file with custom username and passwords specified:
+version: '3.1'
 
-In the docker-compose file, I changed the default port configurations and process name for security as defaults are never a good idea for a high-risk app. 
-Then I ran:
-docker-compose up
+services:
+
+  mongo:
+    image: mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: trustu12
+
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - 8081:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: trustu12
+      ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/
+
+
